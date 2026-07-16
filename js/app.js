@@ -61,7 +61,7 @@ export function saveHistoryToStorage(historyItem) {
 
 export function deleteHistoryItem(id) {
     globalState.recordingHistory = globalState.recordingHistory.filter(item => item.id !== id);
-    localStorage.setItem('voice_analyzer_history', JSON.stringify(globalState.recordingState));
+    localStorage.setItem('voice_analyzer_history', JSON.stringify(globalState.recordingHistory));
     window.dispatchEvent(new CustomEvent('historyupdated', { detail: globalState.recordingHistory }));
 }
 

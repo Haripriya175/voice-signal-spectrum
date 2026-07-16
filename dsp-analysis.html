@@ -172,7 +172,6 @@
     </div>
 
     <!-- Scripts -->
-    <script type="module" src="./js/app.js"></script>
     <script type="module">
         import { globalState, formatTime } from './js/app.js';
         import { initUploadPanel, processFile } from './js/upload.js';
@@ -241,7 +240,7 @@
                     });
             } else {
                 // Load default synthetic sample_voice wav file
-                fetch('./assets/audio/speech_sample.wav')
+                fetch('./speech_sample.wav')
                     .then(res => {
                         if (res.ok) {
                             return res.blob();
@@ -295,8 +294,7 @@
             };
             
             // Store globally for dashboard view persistence
-            localStorage.setItem('cached_it_stats', JSON.stringify(globalState.itStats));
-            localStorage.setItem('cached_dsp_stats', JSON.stringify({
+            const cachedDSP = {
                 time: timeStats,
                 spectral: spectralStats,
                 fileName: globalState.fileName,
@@ -304,10 +302,40 @@
                 duration: globalState.duration,
                 channels: globalState.channels,
                 bitDepth: globalState.bitDepth
-            }));
+            };
+            localStorage.setItem('cached_it_stats', JSON.stringify(globalState.itStats));
+            localStorage.setItem('cached_dsp_stats', JSON.stringify(cachedDSP));
+
+            // Save to voice_analysis_history for the new History page
+            try {
+                const savedAnalyses = localStorage.getItem('voice_analysis_history');
+                const analyses = savedAnalyses ? JSON.parse(savedAnalyses) : [];
+                
+                // Prevent duplicate entries on simple page reloads
+                const isDuplicate = analyses.slice(0, 3).some(a => a.name === globalState.fileName && Math.abs(a.duration - globalState.duration) < 0.01);
+                if (!isDuplicate) {
+                    analyses.unshift({
+                        id: Date.now(),
+                        name: globalState.fileName,
+                        date: new Date().toLocaleString(),
+                        duration: globalState.duration,
+                        bandwidth: spectralStats.bandwidth,
+                        snr: timeStats.snr,
+                        entropy: itStats.entropy,
+                        cached_dsp_stats: cachedDSP,
+                        cached_it_stats: globalState.itStats
+                    });
+                    if (analyses.length > 50) analyses.pop();
+                    localStorage.setItem('voice_analysis_history', JSON.stringify(analyses));
+                }
+            } catch (e) {
+                console.error('Failed to save session to analysis history:', e);
+            }
             
             updateUI();
             updateCharts();
+            
+            document.getElementById('dsp-dashboard').classList.add('active');
             
             el.timeline.max = globalState.duration;
             el.timeline.value = 0;

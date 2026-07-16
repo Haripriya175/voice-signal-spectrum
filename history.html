@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History & Sessions | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 24px;
+        }
+        @media (min-width: 1024px) {
+            .history-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(var(--primary-rgb), 0.15);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .history-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        /* Custom scrollbar for history list */
+        .history-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .history-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 3px;
+        }
+        .history-list::-webkit-scrollbar-thumb {
+            background: rgba(var(--primary-rgb), 0.2);
+            border-radius: 3px;
+        }
+        .history-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--primary-rgb), 0.4);
+        }
+        .history-card {
+            background: rgba(var(--white), 0.02);
+            border: 1px solid rgba(var(--white), 0.04);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .history-card:hover {
+            background: rgba(var(--primary-rgb), 0.03);
+            border-color: rgba(var(--primary-rgb), 0.2);
+            transform: translateY(-2px);
+        }
+        .metrics-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .metric-mini-tag {
+            background: rgba(var(--white), 0.04);
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+                <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">History & Session Manager</h1>
+                <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">View, play, and reload past voice recordings and analyzed signal parameters.</p>
+            </div>
+            <button class="btn btn-secondary" id="btn-clear-all" style="color:var(--error); border-color:rgba(255,71,102,0.2);">Clear All History</button>
+        </header>
+
+        <main class="history-grid">
+            <!-- Left Side: Voice Recordings -->
+            <section class="glass-card">
+                <div class="history-header">
+                    <h3 class="history-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                        </svg>
+                        Voice Captures (Mic)
+                    </h3>
+                </div>
+                <div class="history-list" id="recordings-list">
+                    <!-- Injected dynamically -->
+                </div>
+            </section>
+
+            <!-- Right Side: Past DSP Analyses -->
+            <section class="glass-card">
+                <div class="history-header">
+                    <h3 class="history-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                        </svg>
+                        Analyzed Sessions
+                    </h3>
+                </div>
+                <div class="history-list" id="analyses-list">
+                    <!-- Injected dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { globalState } from './js/app.js';
+        import { showNotification } from './js/ui.js';
+        import { formatFileSize, formatDataRate } from './utils/helper.js';
+
+        window.addEventListener('appbootstrapped', () => {
+            renderRecordings();
+            renderAnalyses();
+
+            document.getElementById('btn-clear-all').addEventListener('click', () => {
+                if (confirm('Are you sure you want to clear all history? This will delete all recordings and analysis sessions.')) {
+                    localStorage.removeItem('voice_analyzer_history');
+                    localStorage.removeItem('voice_analysis_history');
+                    globalState.recordingHistory = [];
+                    renderRecordings();
+                    renderAnalyses();
+                    showNotification('All history cleared.', 'success');
+                }
+            });
+        });
+
+        // 1. Render Audio Recordings
+        function renderRecordings() {
+            const list = document.getElementById('recordings-list');
+            const recordings = globalState.recordingHistory || [];
+            
+            if (recordings.length === 0) {
+                list.innerHTML = `<div style="text-align: center; color: var(--text-dim); padding: 40px 10px;">No mic recordings captured yet. Go to the <a href="recorder.html" style="color:var(--primary);">Recorder</a> page to capture voice samples.</div>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            recordings.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'history-card';
+                card.innerHTML = `
+                    <div style="flex-grow:1;">
+                        <h4 style="font-weight:600; color:var(--white);">${item.name}</h4>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+                            <span>${item.date}</span> · 
+                            <span>${item.duration.toFixed(1)}s</span> · 
+                            <span>${formatFileSize(item.size)}</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="chart-toggle-btn active" id="play-rec-${item.id}">Play</button>
+                        <button class="chart-toggle-btn" id="analyze-rec-${item.id}">Analyze</button>
+                        <button class="chart-toggle-btn" style="color:var(--error); border-color:rgba(255,71,102,0.1);" id="delete-rec-${item.id}">×</button>
+                    </div>
+                `;
+                list.appendChild(card);
+
+                document.getElementById(`play-rec-${item.id}`).addEventListener('click', () => playAudio(item));
+                document.getElementById(`analyze-rec-${item.id}`).addEventListener('click', () => loadRecordToAnalyze(item));
+                document.getElementById(`delete-rec-${item.id}`).addEventListener('click', () => deleteRecord(item.id));
+            });
+        }
+
+        // Playback recording helper
+        let audioNode = null;
+        function playAudio(item) {
+            if (!globalState.audioCtx) {
+                globalState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioNode) {
+                try { audioNode.stop(); } catch(e){}
+            }
+            
+            fetch(item.audioData)
+                .then(res => res.arrayBuffer())
+                .then(buf => globalState.audioCtx.decodeAudioData(buf))
+                .then(decodedBuf => {
+                    audioNode = globalState.audioCtx.createBufferSource();
+                    audioNode.buffer = decodedBuf;
+                    audioNode.connect(globalState.audioCtx.destination);
+                    audioNode.start();
+                    showNotification(`Playing: ${item.name}`, 'success');
+                })
+                .catch(err => {
+                    console.error(err);
+                    showNotification('Error playing audio.', 'error');
+                });
+        }
+
+        function loadRecordToAnalyze(item) {
+            sessionStorage.setItem('analyze_buffer_cache', item.audioData);
+            sessionStorage.setItem('analyze_buffer_name', item.name);
+            window.location.href = 'dsp-analysis.html';
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('Delete this recording?')) return;
+            globalState.recordingHistory = globalState.recordingHistory.filter(item => item.id !== id);
+            localStorage.setItem('voice_analyzer_history', JSON.stringify(globalState.recordingHistory));
+            renderRecordings();
+            showNotification('Recording deleted.', 'success');
+        }
+
+        // 2. Render Past DSP/IT Analyses
+        function renderAnalyses() {
+            const list = document.getElementById('analyses-list');
+            const saved = localStorage.getItem('voice_analysis_history');
+            const analyses = saved ? JSON.parse(saved) : [];
+
+            if (analyses.length === 0) {
+                list.innerHTML = `<div style="text-align: center; color: var(--text-dim); padding: 40px 10px;">No analysis sessions saved yet. Run a session in the <a href="dsp-analysis.html" style="color:var(--primary);">DSP Analysis</a> page.</div>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            analyses.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'history-card';
+                card.innerHTML = `
+                    <div style="flex-grow:1; min-width: 0;">
+                        <h4 style="font-weight:600; color:var(--white); text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${item.name}</h4>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+                            <span>${item.date}</span> · <span>${item.duration.toFixed(2)}s</span>
+                        </div>
+                        <div class="metrics-summary-grid">
+                            <span class="metric-mini-tag">Bw: ${item.bandwidth.toFixed(0)} Hz</span>
+                            <span class="metric-mini-tag">SNR: ${item.snr.toFixed(1)} dB</span>
+                            <span class="metric-mini-tag">Entropy: ${item.entropy.toFixed(2)} b</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-self: center;">
+                        <button class="chart-toggle-btn active" id="view-analysis-${item.id}">View</button>
+                        <button class="chart-toggle-btn" style="color:var(--error); border-color:rgba(255,71,102,0.1);" id="delete-analysis-${item.id}">×</button>
+                    </div>
+                `;
+                list.appendChild(card);
+
+                document.getElementById(`view-analysis-${item.id}`).addEventListener('click', () => loadCachedAnalysis(item));
+                document.getElementById(`delete-analysis-${item.id}`).addEventListener('click', () => deleteAnalysis(item.id));
+            });
+        }
+
+        function loadCachedAnalysis(item) {
+            // Restore details to localStorage caches to emulate active session details
+            localStorage.setItem('cached_dsp_stats', JSON.stringify(item.cached_dsp_stats));
+            localStorage.setItem('cached_it_stats', JSON.stringify(item.cached_it_stats));
+            window.location.href = 'results.html';
+        }
+
+        function deleteAnalysis(id) {
+            if (!confirm('Delete this analysis session?')) return;
+            const saved = localStorage.getItem('voice_analysis_history');
+            let analyses = saved ? JSON.parse(saved) : [];
+            analyses = analyses.filter(item => item.id !== id);
+            localStorage.setItem('voice_analysis_history', JSON.stringify(analyses));
+            renderAnalyses();
+            showNotification('Analysis session deleted.', 'success');
+        }
+    </script>
+</body>
+</html>

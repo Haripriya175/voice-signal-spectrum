@@ -106,7 +106,7 @@
     <script type="module">
         import { drawQualityGauge } from './js/visualization.js';
         import { assessVoiceQuality } from './js/dsp.js';
-        import { formatDataRate } from './js/helper.js';
+        import { formatDataRate } from './utils/helper.js';
         
         window.addEventListener('appbootstrapped', () => {
             const cachedDSP = localStorage.getItem('cached_dsp_stats');

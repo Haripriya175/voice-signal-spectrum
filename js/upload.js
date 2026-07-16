@@ -43,36 +43,66 @@ export function initUploadPanel(onFileProcessed) {
 }
 
 export async function processFile(file, onFileProcessed) {
+    console.log('processFile: starting process for file:', file.name, 'size:', file.size, 'type:', file.type);
     const validTypes = ['audio/wav', 'audio/mpeg', 'audio/ogg', 'audio/mp4', 'audio/x-wav', 'audio/x-m4a', 'audio/m4a'];
     const ext = file.name.split('.').pop().toLowerCase();
     const validExtensions = ['wav', 'mp3', 'ogg', 'm4a'];
     
     if (!validTypes.includes(file.type) && !validExtensions.includes(ext)) {
+        console.warn('processFile: invalid file type or extension');
         showNotification('Unsupported format. Please upload WAV, MP3, OGG or M4A.', 'error');
         return;
     }
     
     showLoading(`Decoding ${file.name}...`);
     
-    if (!globalState.audioCtx) {
-        globalState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    try {
+        if (!globalState.audioCtx) {
+            console.log('processFile: creating new AudioContext');
+            globalState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        console.log('processFile: current AudioContext state is:', globalState.audioCtx.state);
+        if (globalState.audioCtx.state === 'suspended') {
+            console.log('processFile: AudioContext is suspended, attempting to resume (non-blocking)...');
+            globalState.audioCtx.resume().then(() => {
+                console.log('processFile: AudioContext resume completed asynchronously. State is:', globalState.audioCtx.state);
+            }).catch(e => {
+                console.warn('processFile: Async resume warning:', e);
+            });
+        }
+    } catch (e) {
+        console.error('processFile: error initializing/resuming AudioContext:', e);
     }
     
-    if (globalState.audioCtx.state === 'suspended') {
-        await globalState.audioCtx.resume();
-    }
-    
+    console.log('processFile: creating FileReader');
     const reader = new FileReader();
     reader.onload = async (e) => {
+        console.log('processFile: FileReader onload triggered');
         try {
             const arrayBuffer = e.target.result;
-            const decodedBuffer = await globalState.audioCtx.decodeAudioData(arrayBuffer);
+            console.log('processFile: arrayBuffer length:', arrayBuffer.byteLength);
+            console.log('processFile: calling decodeAudioData');
+            
+            // Modern decodeAudioData supports promise, older might need callback
+            let decodedBuffer;
+            try {
+                decodedBuffer = await globalState.audioCtx.decodeAudioData(arrayBuffer);
+                console.log('processFile: decodeAudioData promise resolved successfully');
+            } catch (decodeErr) {
+                console.warn('processFile: decodeAudioData promise failed, trying legacy callback syntax:', decodeErr);
+                decodedBuffer = await new Promise((resolve, reject) => {
+                    globalState.audioCtx.decodeAudioData(arrayBuffer, resolve, reject);
+                });
+                console.log('processFile: legacy decodeAudioData resolved successfully');
+            }
             
             globalState.audioBuffer = decodedBuffer;
             globalState.duration = decodedBuffer.duration;
             globalState.sampleRate = decodedBuffer.sampleRate;
             globalState.channels = decodedBuffer.numberOfChannels;
             globalState.fileName = file.name;
+            console.log('processFile: decoded metadata: channels =', globalState.channels, 'sampleRate =', globalState.sampleRate, 'duration =', globalState.duration);
             
             // Extract mono channel data
             const signal = new Float32Array(decodedBuffer.length);
@@ -88,6 +118,7 @@ export async function processFile(file, onFileProcessed) {
             }
             
             globalState.signal = signal;
+            console.log('processFile: signal extracted, length:', signal.length);
             
             // Determine Bit depth heuristic
             let bitDepth = '16-bit PCM';
@@ -104,20 +135,23 @@ export async function processFile(file, onFileProcessed) {
             showNotification(`File decoded successfully: ${file.name}`, 'success');
             
             if (onFileProcessed) {
-                onFileProcessed(globalState);
+                console.log('processFile: calling onFileProcessed callback');
+                onFileProcessed(globalState, file);
             }
             
         } catch (err) {
-            console.error('Audio decoding error', err);
+            console.error('processFile: error during decoding/processing:', err);
             hideLoading();
             showNotification('Failed to decode audio. Try another file.', 'error');
         }
     };
     
-    reader.onerror = () => {
+    reader.onerror = (e) => {
+        console.error('processFile: FileReader error:', e);
         hideLoading();
         showNotification('Failed to read file.', 'error');
     };
     
+    console.log('processFile: starting readAsArrayBuffer');
     reader.readAsArrayBuffer(file);
 }

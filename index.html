@@ -99,12 +99,21 @@
     <!-- Scripts -->
     <script type="module" src="./js/app.js"></script>
     <script type="module">
+        import { globalState } from './js/app.js';
         import { initUploadPanel, processFile } from './js/upload.js';
         
-        initUploadPanel((state) => {
-            // After file processed, cache arrayData locally and redirect to DSP page
-            sessionStorage.setItem('analyze_buffer_cache', state.audioBuffer ? 'loaded' : '');
-            window.location.href = 'dsp-analysis.html';
+        initUploadPanel((state, file) => {
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    sessionStorage.setItem('analyze_buffer_cache', reader.result);
+                    sessionStorage.setItem('analyze_buffer_name', file.name);
+                    window.location.href = 'dsp-analysis.html';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                window.location.href = 'dsp-analysis.html';
+            }
         });
     </script>
 </body>

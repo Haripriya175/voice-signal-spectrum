@@ -44,6 +44,7 @@ function injectNavbar() {
             <a href="analyzer.html" class="nav-item ${isAct('analyzer.html')}">Live Analyzer</a>
             <a href="recorder.html" class="nav-item ${isAct('recorder.html')}">Recorder</a>
             <a href="dsp-analysis.html" class="nav-item ${isAct('dsp-analysis.html')}">DSP Analysis</a>
+            <a href="history.html" class="nav-item ${isAct('history.html')}">History</a>
             <a href="info-dashboard.html" class="nav-item ${isAct('info-dashboard.html')}">IT Dashboard</a>
             <a href="info-theory.html" class="nav-item ${isAct('info-theory.html')}">IT Learning</a>
             <a href="comparison.html" class="nav-item ${isAct('comparison.html')}">Comparison</a>
@@ -94,6 +95,7 @@ function injectFooter() {
                 <div class="footer-links">
                     <a href="index.html" class="footer-link">Home</a>
                     <a href="analyzer.html" class="footer-link">Live Analyzer</a>
+                    <a href="history.html" class="footer-link">History</a>
                     <a href="info-dashboard.html" class="footer-link">IT Dashboard</a>
                     <a href="info-theory.html" class="footer-link">IT Learning</a>
                 </div>
