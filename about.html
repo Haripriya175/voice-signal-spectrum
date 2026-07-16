@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project & Developer | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px;">
+            <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">About Project</h1>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Voice Spectrum & Bandwidth Analyzer designed for B.Tech Information Theory & Coding final year project.</p>
+        </header>
+
+        <section class="glass-card" style="margin-bottom:30px; line-height:1.7;">
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:600; color:var(--primary); margin-bottom:12px;">Project Description</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+                This system acts as a comprehensive **Voice Communication Analysis System**. It demonstrates how continuous voice speech waveforms can be acquired, sampled, quantized, and encoded into Pulse Code Modulation (PCM) streams.
+            </p>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+                By utilizing Fast Fourier Transforms (FFT) and Welch Power Spectral Density estimations, it maps signal bandwidths and calculates real-time source parameters. Crucially, it integrates **Information Theory parameters** by calculating real Shannon entropy H(X), theoretic Shannon channel capacity limits under Gaussian noise, Nyquist sampling limits, and source coding compression performance (Huffman Coding vs RLE).
+            </p>
+        </section>
+
+        <section class="glass-card" style="margin-bottom:30px;">
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:600; color:var(--primary); margin-bottom:16px;">Technical Stack</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">Web Audio API</span>
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">Canvas 2D API</span>
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">HTML5 / CSS3</span>
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">JavaScript (ES6 Modules)</span>
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">Web Workers</span>
+                <span class="btn btn-secondary" style="padding: 6px 14px; font-size:0.85rem; cursor:default;">Cooley-Tukey Radix-2 FFT</span>
+            </div>
+        </section>
+
+        <section class="glass-card" style="text-align:center;">
+            <h3 style="font-family:var(--font-heading); font-size:1.3rem; font-weight:600; color:var(--primary); margin-bottom:8px;">Project Developer</h3>
+            <div style="font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:12px;">Haripriya Hariprasad</div>
+            <p style="color:var(--text-muted); max-width:500px; margin: 0 auto 20px auto; font-size:0.9rem;">Final Year B.Tech student focusing on Digital Signal Processing and Digital Communication Networks.</p>
+            <div class="buttons-group" style="justify-content:center;">
+                <a href="https://www.linkedin.com/in/haripriya-lakku-67b0272b8/" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+                <a href="https://github.com/Haripriya175" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

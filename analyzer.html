@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Real-Time Analyzer | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px;">
+            <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">Real-Time Voice Analyzer</h1>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Processes voice signals directly from the microphone at 60 FPS, extracting dynamic speech parameters.</p>
+        </header>
+
+        <section class="glass-card" style="margin-bottom:30px; text-align:center;">
+            <div class="buttons-group">
+                <button class="btn btn-primary" id="btn-live-toggle">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                    </svg>
+                    Start Live Analyzer
+                </button>
+            </div>
+            
+            <div class="vu-meter-bar" style="margin-top: 24px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                <div class="vu-meter-fill" id="vu-fill"></div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;" id="latency-label">Latency: 0 ms | Gain level: 0%</div>
+        </section>
+
+        <main class="analysis-dashboard" id="live-dashboard">
+            <!-- Parameters Sidebar -->
+            <section class="params-sidebar">
+                <div class="glass-card">
+                    <h3 class="sidebar-title">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                        </svg>
+                        Live Parameters
+                    </h3>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <span class="param-label">Estimated Bandwidth</span>
+                            <span class="param-value" id="live-val-bandwidth">0.0 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">Spectral range of the signal estimated at -10dB drop threshold.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Peak Frequency</span>
+                            <span class="param-value" id="live-val-peak">0.0 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">The bin showing maximum magnitude concentration.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">RMS Amplitude</span>
+                            <span class="param-value" id="live-val-rms">0.0000</span>
+                            <span class="tooltip-text">Root Mean Square value representing sound power.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Zero Crossing Rate</span>
+                            <span class="param-value" id="live-val-zcr">0.0 <span class="param-unit">cross/s</span></span>
+                            <span class="tooltip-text">Frequency at which the signal alternates signs. Related to noisiness.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Estimated SNR</span>
+                            <span class="param-value" id="live-val-snr">0.0 <span class="param-unit">dB</span></span>
+                            <span class="tooltip-text">Signal-to-noise ratio estimated dynamically using voice vs noise thresholds.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Charts Panel -->
+            <section class="charts-panel">
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Time-Domain Waveform</div>
+                        <div style="font-size:0.8rem; color:var(--text-dim);">PCM Amplitude vs Sample Index</div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="live-wave-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Frequency Spectrum (FFT)</div>
+                        <div class="chart-controls">
+                            <button class="chart-toggle-btn active" id="toggle-fft-scale">Scale: LINEAR</button>
+                            <button class="chart-toggle-btn" id="toggle-fft-range">Range: 8kHz</button>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="live-fft-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Bandwidth Cutoff Visualizer</div>
+                        <div style="font-size:0.8rem; color:var(--text-dim);">-10dB Drop boundaries</div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="live-bw-canvas"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { globalState } from './js/app.js';
+        import { resizeCanvases, setupChartInteractions } from './js/charts.js';
+        import { drawWaveform, drawFFT, drawBandwidth } from './js/visualization.js';
+        import { extractTimeDomainStats, extractSpectralStats } from './js/dsp.js';
+        import { computeWelchSpectrum } from './js/fft.js';
+        import { showNotification } from './js/ui.js';
+        
+        const btnToggle = document.getElementById('btn-live-toggle');
+        const vuFill = document.getElementById('vu-fill');
+        const latencyLabel = document.getElementById('latency-label');
+        
+        let isLive = false;
+        let stream = null;
+        let animFrame = null;
+        let sourceNode = null;
+        
+        // Define canvas objects
+        const canvases = {
+            wave: document.getElementById('live-wave-canvas'),
+            fft: document.getElementById('live-fft-canvas'),
+            bw: document.getElementById('live-bw-canvas')
+        };
+        
+        // Setup initial details
+        const state = {
+            scaleType: 'linear',
+            maxFreqHz: 8000
+        };
+        
+        // Handle resizing
+        window.addEventListener('resize', () => resizeCanvases(canvases));
+        resizeCanvases(canvases);
+        
+        setupChartInteractions(state, canvases, () => {});
+        
+        btnToggle.addEventListener('click', toggleLive);
+        
+        async function toggleLive() {
+            if (isLive) {
+                stopLive();
+            } else {
+                await startLive();
+            }
+        }
+        
+        async function startLive() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                if (!globalState.audioCtx) {
+                    globalState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (globalState.audioCtx.state === 'suspended') {
+                    await globalState.audioCtx.resume();
+                }
+                
+                sourceNode = globalState.audioCtx.createMediaStreamSource(stream);
+                globalState.analyserNode = globalState.audioCtx.createAnalyser();
+                globalState.analyserNode.fftSize = 1024;
+                sourceNode.connect(globalState.analyserNode);
+                
+                isLive = true;
+                btnToggle.innerHTML = `<svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg> Stop Live Analyzer`;
+                btnToggle.classList.add('btn-recording');
+                document.getElementById('live-dashboard').classList.add('active');
+                
+                // Trigger loop
+                renderLoop();
+                showNotification('Live audio capture started.', 'success');
+            } catch (err) {
+                console.error(err);
+                showNotification('Could not access microphone.', 'error');
+            }
+        }
+        
+        function stopLive() {
+            isLive = false;
+            cancelAnimationFrame(animFrame);
+            
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            if (sourceNode) {
+                sourceNode.disconnect();
+            }
+            
+            btnToggle.innerHTML = `<svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg> Start Live Analyzer`;
+            btnToggle.classList.remove('btn-recording');
+            document.getElementById('live-dashboard').classList.remove('active');
+            vuFill.style.width = '0%';
+            latencyLabel.textContent = 'Latency: 0 ms | Gain level: 0%';
+            showNotification('Live audio capture stopped.', 'info');
+        }
+        
+        function renderLoop() {
+            if (!isLive) return;
+            animFrame = requestAnimationFrame(renderLoop);
+            
+            const bufferLen = globalState.analyserNode.frequencyBinCount;
+            const timeData = new Uint8Array(bufferLen);
+            const freqData = new Uint8Array(bufferLen);
+            
+            globalState.analyserNode.getByteTimeDomainData(timeData);
+            globalState.analyserNode.getByteFrequencyData(freqData);
+            
+            // Map values to Float32Array signal
+            const signal = new Float32Array(bufferLen);
+            let sumSq = 0;
+            for (let i = 0; i < bufferLen; i++) {
+                const v = (timeData[i] - 128) / 128;
+                signal[i] = v;
+                sumSq += v * v;
+            }
+            
+            // Draw VU Meter fill
+            const rms = Math.sqrt(sumSq / bufferLen);
+            const vuPct = Math.min(100, rms * 400);
+            vuFill.style.width = `${vuPct}%`;
+            
+            // Compute real-time stats
+            const sampleRate = globalState.audioCtx.sampleRate;
+            const timeStats = extractTimeDomainStats(signal, sampleRate);
+            
+            // Welch PSD spectrum estimation
+            const welchSpectrum = computeWelchSpectrum(signal, 512, 'hann', 0.5);
+            const spectralStats = extractSpectralStats(welchSpectrum, sampleRate);
+            
+            // Calculate latency estimate
+            const latency = (bufferLen / sampleRate) * 1000;
+            latencyLabel.textContent = `Latency: ${latency.toFixed(1)} ms | Signal Gain: ${(rms * 100).toFixed(0)}%`;
+            
+            // Update parameter values
+            document.getElementById('live-val-bandwidth').innerHTML = `${spectralStats.bandwidth.toFixed(0)} <span class="param-unit">Hz</span>`;
+            document.getElementById('live-val-peak').innerHTML = `${spectralStats.peakFreq.toFixed(0)} <span class="param-unit">Hz</span>`;
+            document.getElementById('live-val-rms').textContent = rms.toFixed(4);
+            document.getElementById('live-val-zcr').innerHTML = `${timeStats.zcr.toFixed(0)} <span class="param-unit">cross/s</span>`;
+            document.getElementById('live-val-snr').innerHTML = `${timeStats.snr.toFixed(1)} <span class="param-unit">dB</span>`;
+            
+            // Render canvas graphics
+            const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+            
+            const ctxWave = canvases.wave.getContext('2d');
+            const ctxFft = canvases.fft.getContext('2d');
+            const ctxBw = canvases.bw.getContext('2d');
+            
+            drawWaveform(ctxWave, canvases.wave, signal, 0, theme);
+            drawFFT(ctxFft, canvases.fft, welchSpectrum, sampleRate, state.maxFreqHz, state.scaleType, theme);
+            drawBandwidth(ctxBw, canvases.bw, welchSpectrum, sampleRate, spectralStats.lowerCutoff, spectralStats.upperCutoff, spectralStats.centroid, state.maxFreqHz, theme);
+        }
+    </script>
+</body>
+</html>

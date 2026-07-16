@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Theory Learning Module | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/info-theory.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px;">
+            <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">Information Theory Module</h1>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Interactive learning cards with live simulators, mathematical formulations, and visualizations exploring entropy, coding, and capacity bounds.</p>
+        </header>
+
+        <main class="info-cards-grid">
+            <!-- 1. Entropy -->
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h3>Shannon Entropy H(X)</h3>
+                <div class="math-formula">H(X) = - &sum; P(x_i) log₂ P(x_i)</div>
+                <p>Measures the average uncertainty or information content in a source. For voice, higher entropy means values are widely distributed (noiser, unvoiced consonant regions), while lower entropy suggests periodic structure (voiced vowels).</p>
+                
+                <!-- Live Simulator -->
+                <div class="interactive-widget">
+                    <div class="widget-control">
+                        <div class="widget-label">
+                            <span>Probability P(1)</span>
+                            <span id="entropy-prob-val">0.50</span>
+                        </div>
+                        <input type="range" class="widget-slider" id="entropy-slider" min="0.01" max="0.99" step="0.01" value="0.5">
+                    </div>
+                    <div class="widget-display" id="entropy-display">Entropy H(X) = 1.00 bits</div>
+                    <div class="shannon-visual-bar">
+                        <div class="shannon-visual-fill" id="entropy-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="card-analogy">Analogy: Flipping a coin. A fair coin (P=0.5) has maximum uncertainty (1 bit), while a two-headed coin (P=1) has zero entropy (0 bits).</div>
+            </div>
+
+            <!-- 2. Shannon Capacity -->
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.008v.008H12V18zm0-3h.008v.008H12V15zm0-3h.008v.008H12V12zm0-3h.008v.008H12V9zm0-3h.008v.008H12V6zM4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+                </div>
+                <h3>Shannon-Hartley Capacity</h3>
+                <div class="math-formula">C = B log₂ (1 + S/N)</div>
+                <p>Computes the absolute maximum transmission rate of a channel over a given bandwidth B (Hz) under additive white Gaussian noise interference SNR.</p>
+                
+                <!-- Live capacity calculator -->
+                <div class="interactive-widget">
+                    <div class="widget-control">
+                        <div class="widget-label">
+                            <span>Bandwidth (Hz)</span>
+                            <span id="capacity-bw-val">3000 Hz</span>
+                        </div>
+                        <input type="range" class="widget-slider" id="capacity-bw-slider" min="1000" max="8000" step="100" value="3000">
+                    </div>
+                    <div class="widget-control" style="margin-top:10px;">
+                        <div class="widget-label">
+                            <span>SNR (dB)</span>
+                            <span id="capacity-snr-val">30 dB</span>
+                        </div>
+                        <input type="range" class="widget-slider" id="capacity-snr-slider" min="0" max="50" step="1" value="30">
+                    </div>
+                    <div class="widget-display" id="capacity-display" style="color:var(--accent);">Capacity C = 29.9 kbps</div>
+                </div>
+                <div class="card-analogy">Analogy: The volume of water passing through a pipe. A wider pipe (bandwidth) under high pressure (SNR) transfers more volume (bits).</div>
+            </div>
+
+            <!-- 3. Nyquist Theorem -->
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                </div>
+                <h3>Nyquist Theorem</h3>
+                <div class="math-formula">f_s &ge; 2 &times; f_max</div>
+                <p>States that to reconstruct an analog signal without distortion (aliasing), the sampling frequency f_s must be at least twice the maximum frequency component f_max contained in the signal.</p>
+                
+                <div class="interactive-widget">
+                    <div class="widget-control">
+                        <div class="widget-label">
+                            <span>Sampling Rate</span>
+                            <span id="nyquist-fs-val">1000 Hz</span>
+                        </div>
+                        <input type="range" class="widget-slider" id="nyquist-fs-slider" min="100" max="2000" step="50" value="1000">
+                    </div>
+                    <div class="widget-display" id="nyquist-display" style="color:var(--success);">Condition satisfied (f_max = 300Hz)</div>
+                </div>
+                <div class="card-analogy">Analogy: The speed of camera frames capturing a wheel. If the camera captures frames too slowly, the wheel appears to spin backwards (aliasing).</div>
+            </div>
+
+            <!-- 4. Huffman Source Coding -->
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                </div>
+                <h3>Huffman Coding</h3>
+                <div class="math-formula">L_avg = &sum; P(x_i) &times; length_i</div>
+                <p>An optimal prefix source coding algorithm that assigns shorter binary codes to highly frequent symbols, minimizing the average length close to the entropy limit.</p>
+                
+                <div class="interactive-widget">
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Live Tree Encoder ("AABAC")</div>
+                    <div id="huffman-live-tree">Tree map:\n  A: 0\n  B: 10\n  C: 11\nAverage code length = 1.4 bits/symbol</div>
+                </div>
+                <div class="card-analogy">Analogy: Morse code. Common characters like 'E' are represented by a single dot (.), while rare letters like 'Q' use longer patterns (--.-).</div>
+            </div>
+            
+            <!-- 5. Channel coding -->
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <h3>Hamming (7,4) Channel Code</h3>
+                <div class="math-formula">Parity bits: 3, Data bits: 4</div>
+                <p>A linear error-correcting block code that adds redundant parity bits to detect and correct single-bit transmission errors automatically.</p>
+                
+                <div class="interactive-widget">
+                    <div class="code-demo-box">
+                        <span class="bit-block active" id="ham-d1">1</span>
+                        <span class="bit-block" id="ham-d2">0</span>
+                        <span class="bit-block active" id="ham-d3">1</span>
+                        <span class="bit-block" id="ham-d4">0</span>
+                    </div>
+                    <div id="hamming-bit-grid" style="text-align:center; color:var(--accent);">Codeword: [1, 1, 1, 0, 0, 1, 0]</div>
+                </div>
+                <div class="card-analogy">Analogy: Spell-checking words. If a single letter of a word is misspelled, we can infer the correct word based on surrounding rules.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        // Live sliders script handles
+        const entSlider = document.getElementById('entropy-slider');
+        const entVal = document.getElementById('entropy-prob-val');
+        const entDisp = document.getElementById('entropy-display');
+        const entBar = document.getElementById('entropy-bar-fill');
+        
+        entSlider.addEventListener('input', (e) => {
+            const p = parseFloat(e.target.value);
+            entVal.textContent = p.toFixed(2);
+            
+            // H(X) = -p*log2(p) - (1-p)*log2(1-p)
+            const h = -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+            entDisp.textContent = `Entropy H(X) = ${h.toFixed(2)} bits`;
+            entBar.style.width = `${h * 100}%`;
+        });
+        
+        const bwSlider = document.getElementById('capacity-bw-slider');
+        const snrSlider = document.getElementById('capacity-snr-slider');
+        const bwVal = document.getElementById('capacity-bw-val');
+        const snrVal = document.getElementById('capacity-snr-val');
+        const capDisp = document.getElementById('capacity-display');
+        
+        function updateCapacity() {
+            const B = parseInt(bwSlider.value);
+            const snr = parseInt(snrSlider.value);
+            bwVal.textContent = `${B} Hz`;
+            snrVal.textContent = `${snr} dB`;
+            
+            const snrLinear = Math.pow(10, snr / 10);
+            const C = B * Math.log2(1 + snrLinear);
+            capDisp.textContent = `Capacity C = ${(C / 1000).toFixed(1)} kbps`;
+        }
+        bwSlider.addEventListener('input', updateCapacity);
+        snrSlider.addEventListener('input', updateCapacity);
+        
+        const nyqSlider = document.getElementById('nyquist-fs-slider');
+        const nyqVal = document.getElementById('nyquist-fs-val');
+        const nyqDisp = document.getElementById('nyquist-display');
+        
+        nyqSlider.addEventListener('input', (e) => {
+            const fs = parseInt(e.target.value);
+            nyqVal.textContent = `${fs} Hz`;
+            
+            const fmax = 300;
+            if (fs >= 2 * fmax) {
+                nyqDisp.textContent = `Condition satisfied (f_max = 300Hz)`;
+                nyqDisp.style.color = 'var(--success)';
+            } else {
+                nyqDisp.textContent = `Aliasing present! (fs < 2*fmax)`;
+                nyqDisp.style.color = 'var(--error)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Generation | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        .report-page-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #111b27;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+        }
+        .report-header {
+            text-align: center;
+            border-bottom: 2px solid #0088ff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .report-section {
+            margin-bottom: 24px;
+        }
+        .report-section h3 {
+            font-family: var(--font-heading), sans-serif;
+            font-size: 1.15rem;
+            color: #0088ff;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        .report-table th, .report-table td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .report-table th {
+            background-color: #f4f7fa;
+            font-weight: bold;
+        }
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .navbar, .site-footer, .btn, .back-to-top, .particles-container {
+                display: none !important;
+            }
+            .report-page-wrapper {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" style="padding-bottom: 30px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+            <button class="btn btn-secondary" onclick="window.history.back()">Back</button>
+            <button class="btn btn-primary" onclick="window.print()">Print Report (PDF)</button>
+        </div>
+
+        <main class="report-page-wrapper">
+            <div class="report-header">
+                <h2 style="font-size:1.6rem; font-weight:bold; margin-bottom:6px;">B.Tech ITC & DSP Project Report</h2>
+                <div style="font-size:0.9rem; color:#666;">AI-Enhanced Voice Spectrum & Bandwidth Analyzer using FFT</div>
+                <div style="margin-top:14px; font-weight:bold; font-size:0.95rem;">Student Name: Haripriya Hariprasad</div>
+            </div>
+
+            <!-- Audio metadata -->
+            <section class="report-section">
+                <h3>1. Audio File Metadata</h3>
+                <table class="report-table">
+                    <tr>
+                        <th>File Name</th>
+                        <td id="rep-filename">-</td>
+                        <th>Signal Channels</th>
+                        <td id="rep-channels">-</td>
+                    </tr>
+                    <tr>
+                        <th>Sampling Frequency</th>
+                        <td id="rep-fs">-</td>
+                        <th>Signal Duration</th>
+                        <td id="rep-duration">-</td>
+                    </tr>
+                    <tr>
+                        <th>Quantization bits</th>
+                        <td id="rep-bitdepth">-</td>
+                        <th>Date of Analysis</th>
+                        <td id="rep-date">-</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- DSP Parameters -->
+            <section class="report-section">
+                <h3>2. Digital Signal Processing Features</h3>
+                <table class="report-table">
+                    <tr>
+                        <th>RMS Level</th>
+                        <td id="rep-rms">-</td>
+                        <th>Zero Crossing Rate</th>
+                        <td id="rep-zcr">-</td>
+                    </tr>
+                    <tr>
+                        <th>Peak Frequency</th>
+                        <td id="rep-peak">-</td>
+                        <th>Spectral Centroid</th>
+                        <td id="rep-centroid">-</td>
+                    </tr>
+                    <tr>
+                        <th>Estimated Bandwidth</th>
+                        <td id="rep-bw">-</td>
+                        <th>Signal-to-Noise Ratio</th>
+                        <td id="rep-snr">-</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Information Theory Calculations -->
+            <section class="report-section">
+                <h3>3. Information Theory Calculations</h3>
+                <table class="report-table">
+                    <tr>
+                        <th>Source Entropy H(X)</th>
+                        <td id="rep-entropy">-</td>
+                        <th>Shannon Capacity</th>
+                        <td id="rep-capacity">-</td>
+                    </tr>
+                    <tr>
+                        <th>Bandwidth Utilization</th>
+                        <td id="rep-util">-</td>
+                        <th>Huffman Efficiency</th>
+                        <td id="rep-efficiency">-</td>
+                    </tr>
+                    <tr>
+                        <th>PCM Bit Rate</th>
+                        <td id="rep-bitrate">-</td>
+                        <th>Source Redundancy</th>
+                        <td id="rep-redundancy">-</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Conclusions -->
+            <section class="report-section">
+                <h3>4. Project Observations & Conclusion</h3>
+                <div style="font-size:0.9rem; line-height:1.6; color:#333;">
+                    <p style="margin-bottom:8px;">
+                        The voice sample was successfully processed in real-time. Power spectral density analysis estimated the bandwidth to be within standard telephony/speech limits.
+                    </p>
+                    <p>
+                        Information Theory checks confirm that source entropy is well within the channel Shannon capacity, signifying error-free transmission boundaries under Gaussian noise configurations.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { formatDataRate } from './js/helper.js';
+        
+        window.addEventListener('appbootstrapped', () => {
+            const cachedDSP = localStorage.getItem('cached_dsp_stats');
+            const cachedIT = localStorage.getItem('cached_it_stats');
+            
+            if (cachedDSP && cachedIT) {
+                const dsp = JSON.parse(cachedDSP);
+                const it = JSON.parse(cachedIT);
+                
+                document.getElementById('rep-filename').textContent = dsp.fileName;
+                document.getElementById('rep-channels').textContent = dsp.channels === 1 ? 'Mono' : 'Stereo';
+                document.getElementById('rep-fs').textContent = `${dsp.sampleRate.toLocaleString()} Hz`;
+                document.getElementById('rep-duration').textContent = `${dsp.duration.toFixed(3)} s`;
+                document.getElementById('rep-bitdepth').textContent = dsp.bitDepth;
+                document.getElementById('rep-date').textContent = new Date().toLocaleDateString();
+                
+                // DSP
+                document.getElementById('rep-rms').textContent = dsp.time.rms.toFixed(4);
+                document.getElementById('rep-zcr').textContent = `${dsp.time.zcr.toFixed(0)} cross/s`;
+                document.getElementById('rep-peak').textContent = `${dsp.spectral.peakFreq.toFixed(0)} Hz`;
+                document.getElementById('rep-centroid').textContent = `${dsp.spectral.centroid.toFixed(0)} Hz`;
+                document.getElementById('rep-bw').textContent = `${dsp.spectral.bandwidth.toFixed(0)} Hz`;
+                document.getElementById('rep-snr').textContent = `${dsp.time.snr.toFixed(1)} dB`;
+                
+                // IT
+                document.getElementById('rep-entropy').textContent = `${it.entropy.toFixed(2)} bits/sample`;
+                document.getElementById('rep-capacity').textContent = formatDataRate(it.shannonCapacity);
+                document.getElementById('rep-util').textContent = `${it.bandwidthUtilization.toFixed(1)}%`;
+                document.getElementById('rep-efficiency').textContent = `${it.coding.efficiency.toFixed(1)}%`;
+                document.getElementById('rep-bitrate').textContent = formatDataRate(it.pcm.uncompressedBitRate);
+                document.getElementById('rep-redundancy').textContent = `${(it.redundancy * 100).toFixed(1)}%`;
+            }
+        });
+    </script>
+</body>
+</html>

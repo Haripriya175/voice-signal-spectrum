@@ -1,0 +1,142 @@
+/* Keyframe Animations and Transitions */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.15);
+        border-color: rgba(var(--primary-rgb), 0.2);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.35);
+        border-color: rgba(var(--accent-rgb), 0.5);
+    }
+}
+
+@keyframes recordPulse {
+    from {
+        box-shadow: 0 4px 15px rgba(255, 71, 102, 0.4);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 4px 30px rgba(255, 71, 102, 0.7);
+        transform: scale(1.03);
+    }
+}
+
+@keyframes waveMove {
+    0% {
+        background-position-x: 0px;
+    }
+    100% {
+        background-position-x: 1000px;
+    }
+}
+
+@keyframes floatParticles {
+    0% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-80vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes rotateLoader {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Page Transition Effects */
+.page-fade-enter {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.page-slide-enter {
+    animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Visual Class Utilities */
+.animate-fade-in-down {
+    animation: fadeInDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Floating particles background container */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatParticles 15s infinite linear;
+}

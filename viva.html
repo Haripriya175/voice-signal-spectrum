@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva & Project Examination Prep | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/viva.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px;">
+            <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">Viva Preparation Mode</h1>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Review flashcards and accordion Q&As covering the core concepts of Digital Signal Processing, Information Theory, Source/Channel Coding, and Project details.</p>
+        </header>
+
+        <!-- Flashcard Flip Section -->
+        <section class="flashcard-deck">
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:600; color:var(--primary);">Interactive Flashcards</h3>
+            <div class="flashcard" id="flashcard-box">
+                <div class="flashcard-inner">
+                    <div class="card-front">
+                        <div style="font-size:0.75rem; text-transform:uppercase; color:var(--accent); margin-bottom:12px;" id="card-front-tag">INFORMATION THEORY</div>
+                        <h4 style="font-family:var(--font-heading); font-size:1.35rem; font-weight:600; text-align:center;" id="card-front-question">What is Shannon Entropy?</h4>
+                        <div style="margin-top:40px; font-size:0.8rem; color:var(--text-dim);">Click card to reveal answer</div>
+                    </div>
+                    <div class="card-back">
+                        <h5 style="font-family:var(--font-heading); font-size:1.1rem; font-weight:600; color:var(--primary); margin-bottom:12px;">Answer:</h5>
+                        <p id="card-back-answer" style="font-size:0.95rem; line-height:1.55;">Entropy measures the average uncertainty or information content per symbol from a source. Calculated as: H(X) = - &sum; P(x_i) log2 P(x_i).</p>
+                        <div style="margin-top:20px; font-size:0.8rem; color:var(--text-dim);">Click to flip back</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard-nav">
+                <button class="flashcard-btn" id="fc-prev-btn" aria-label="Previous card">&larr;</button>
+                <span class="flashcard-counter" id="fc-counter">Card 1 of 10</span>
+                <button class="flashcard-btn" id="fc-next-btn" aria-label="Next card">&rarr;</button>
+            </div>
+        </section>
+
+        <!-- Search and filters -->
+        <section style="margin-top:60px;">
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:600; color:var(--primary); margin-bottom:16px;">Browse All Questions</h3>
+            
+            <div class="viva-search-box">
+                <input type="text" class="viva-input" id="viva-search" placeholder="Search questions or keywords (e.g. Nyquist, Huffman, FFT)...">
+            </div>
+            
+            <div class="viva-filter-group" id="filter-group">
+                <button class="viva-filter-btn active" data-filter="all">All Categories</button>
+                <button class="viva-filter-btn" data-filter="info-theory">Info Theory</button>
+                <button class="viva-filter-btn" data-filter="dsp">DSP Core</button>
+                <button class="viva-filter-btn" data-filter="coding">Coding & Compression</button>
+                <button class="viva-filter-btn" data-filter="project">Project Details</button>
+            </div>
+            
+            <div class="viva-list" id="viva-accordion-list">
+                <!-- Injected via viva.js -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/viva.js"></script>
+</body>
+</html>

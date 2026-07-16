@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Results Dashboard | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        .results-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 24px;
+        }
+        @media (min-width: 1000px) {
+            .results-layout {
+                grid-template-columns: 340px 1fr;
+            }
+        }
+        .advice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .advice-item {
+            background: rgba(var(--white), 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+                <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">Results Dashboard</h1>
+                <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Voice evaluation summary combining B.Tech digital signal metrics, theoretical communication limits, and quality suggestions.</p>
+            </div>
+            <a href="report.html" class="btn btn-primary">Generate PDF Report</a>
+        </header>
+
+        <main class="results-layout">
+            <!-- Left sidebar: score gauge and summary details -->
+            <section style="display:flex; flex-direction:column; gap:24px;">
+                <div class="glass-card" style="text-align:center;">
+                    <h3 class="sidebar-title" style="justify-content:center;">Quality Score</h3>
+                    <div style="width:100%; height:200px; display:flex; justify-content:center; align-items:center;">
+                        <canvas id="canvas-score-gauge" style="width:180px; height:180px;"></canvas>
+                    </div>
+                    <div style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; color:var(--success); margin-top:10px;" id="val-quality-grade">Excellent</div>
+                </div>
+            </section>
+
+            <!-- Right section: detailed analysis and AI observations -->
+            <section style="display:flex; flex-direction:column; gap:24px;">
+                <div class="glass-card">
+                    <h3 class="sidebar-title">Vocal Health & AI Observations</h3>
+                    <p style="font-size:0.95rem; color:var(--text-muted);">Calculations indicate the following suggestions to optimize speech clarity and transmission capacity:</p>
+                    
+                    <div class="advice-list" id="suggestions-list">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 class="sidebar-title">Dynamic Communication capacity</h3>
+                    <div style="font-size:0.95rem; color:var(--text-muted); line-height:1.6;">
+                        Comparing the vocal signal uncompressed PCM rate to the theoretic Shannon channel limit:
+                    </div>
+                    <div style="display:flex; justify-content:space-around; margin-top:20px; flex-wrap:wrap; gap:16px;">
+                        <div style="text-align:center;">
+                            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Uncompressed Rate</div>
+                            <div style="font-family:var(--font-heading); font-size:1.5rem; font-weight:700; color:var(--white); margin-top:4px;" id="rate-pcm">768 kbps</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Shannon Capacity</div>
+                            <div style="font-family:var(--font-heading); font-size:1.5rem; font-weight:700; color:var(--accent); margin-top:4px;" id="rate-shannon">24.5 kbps</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Compression Ratio</div>
+                            <div style="font-family:var(--font-heading); font-size:1.5rem; font-weight:700; color:var(--success); margin-top:4px;" id="rate-ratio">2.4 : 1</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { drawQualityGauge } from './js/visualization.js';
+        import { assessVoiceQuality } from './js/dsp.js';
+        import { formatDataRate } from './js/helper.js';
+        
+        window.addEventListener('appbootstrapped', () => {
+            const cachedDSP = localStorage.getItem('cached_dsp_stats');
+            const cachedIT = localStorage.getItem('cached_it_stats');
+            
+            if (cachedDSP && cachedIT) {
+                const dsp = JSON.parse(cachedDSP);
+                const it = JSON.parse(cachedIT);
+                
+                // Quality Score
+                const qual = assessVoiceQuality(dsp.time, dsp.spectral);
+                document.getElementById('val-quality-grade').textContent = qual.grade;
+                
+                if (qual.grade === 'Excellent') {
+                    document.getElementById('val-quality-grade').style.color = 'var(--success)';
+                } else if (qual.grade === 'Good') {
+                    document.getElementById('val-quality-grade').style.color = 'var(--primary)';
+                } else {
+                    document.getElementById('val-quality-grade').style.color = 'var(--accent)';
+                }
+                
+                // Draw quality gauge canvas
+                const canvas = document.getElementById('canvas-score-gauge');
+                const scale = window.devicePixelRatio || 1;
+                canvas.width = 180 * scale;
+                canvas.height = 180 * scale;
+                const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+                drawQualityGauge(canvas.getContext('2d'), canvas, qual.score, 'VOICE QUALITY', theme);
+                
+                // Suggestions list
+                const list = document.getElementById('suggestions-list');
+                list.innerHTML = '';
+                qual.suggestions.forEach(item => {
+                    const li = document.createElement('div');
+                    li.className = 'advice-item';
+                    li.innerHTML = `
+                        <svg width="18" height="18" fill="var(--primary)" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <span>${item}</span>
+                    `;
+                    list.appendChild(li);
+                });
+                
+                // Rates
+                document.getElementById('rate-pcm').textContent = formatDataRate(it.pcm.uncompressedBitRate);
+                document.getElementById('rate-shannon').textContent = formatDataRate(it.shannonCapacity);
+                document.getElementById('rate-ratio').textContent = `${it.coding.huffmanCompressionRatio.toFixed(1)} : 1`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSP Analysis Dashboard | Voice Spectrum Analyzer</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container animate-fade-in-up">
+        <header style="margin-bottom:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+                <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:700; color:var(--white);">DSP Audio Analyzer</h1>
+                <p style="color:var(--text-muted); font-size:0.95rem; margin-top:6px;">Decodes static audio files, processes average Welch power spectral densities (FFT), and computes signal metrics.</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-secondary" id="btn-upload">Upload File</button>
+                <input type="file" id="file-input" accept="audio/*" style="display:none;">
+            </div>
+        </header>
+
+        <!-- Main Dashboard grid -->
+        <main class="analysis-dashboard" id="dsp-dashboard" style="display: grid;">
+            <!-- Global Playback Bar -->
+            <div class="glass-card audio-player-card" id="playback-card">
+                <div class="playback-controls">
+                    <button class="play-btn" id="btn-play" aria-label="Play/Pause Audio">
+                        <svg id="play-icon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="pause-icon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <span id="file-name-label" style="font-weight:600; color:var(--white);">demo_speech.wav</span>
+                </div>
+                <div class="player-timeline">
+                    <span class="time-label" id="time-current">00:00.00</span>
+                    <input type="range" class="timeline-slider" id="timeline" min="0" max="10" step="0.01" value="0">
+                    <span class="time-label" id="time-total">00:00.00</span>
+                </div>
+            </div>
+
+            <!-- Parameters Deck (Left) -->
+            <section class="params-sidebar">
+                <!-- Input Parameters Card -->
+                <div class="glass-card">
+                    <h3 class="sidebar-title">Input Parameters</h3>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <span class="param-label">Signal Type</span>
+                            <span class="param-value" id="val-signal-type">Speech (Mono)</span>
+                            <span class="tooltip-text">Specifies if speech is Mono/Stereo based on tracks found.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Sampling Frequency</span>
+                            <span class="param-value" id="val-sampling-freq">48,000 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">The sampling rate at which audio details are stored.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Duration</span>
+                            <span class="param-value" id="val-duration">0.000 <span class="param-unit">s</span></span>
+                            <span class="tooltip-text">Length of the recorded voice sample or loaded audio file.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Bit Depth</span>
+                            <span class="param-value" id="val-bit-depth">16-bit PCM</span>
+                            <span class="tooltip-text">Binary bits allocated per sample.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Channels</span>
+                            <span class="param-value" id="val-channels">1 (Mono)</span>
+                            <span class="tooltip-text">Audio channel count decoder format.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DSP Output Metrics Card -->
+                <div class="glass-card">
+                    <h3 class="sidebar-title">DSP Output Metrics</h3>
+                    <div class="params-grid">
+                        <div class="param-item">
+                            <span class="param-label">Peak Frequency</span>
+                            <span class="param-value" id="val-peak-freq">0.0 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">The frequency bin with the largest energy concentration in the averaged magnitude spectrum.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Bandwidth</span>
+                            <span class="param-value" id="val-bandwidth">0.0 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">Frequency interval between upper and lower limit. Computed at -10dB drop from dominant peak.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Spectral Centroid</span>
+                            <span class="param-value" id="val-centroid">0.0 <span class="param-unit">Hz</span></span>
+                            <span class="tooltip-text">The center of gravity of the power spectrum. Correlates to perceived audio brightness.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">RMS Amplitude</span>
+                            <span class="param-value" id="val-rms">0.0000</span>
+                            <span class="tooltip-text">Root Mean Square amplitude. Represents the average power/volume of the soundwave.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Maximum Amplitude</span>
+                            <span class="param-value" id="val-max-amp">0.0000</span>
+                            <span class="tooltip-text">The highest positive peak value of the sound pressure level.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Minimum Amplitude</span>
+                            <span class="param-value" id="val-min-amp">0.0000</span>
+                            <span class="tooltip-text">The lowest negative peak value found in the time domain wave channel.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Zero Crossing Rate</span>
+                            <span class="param-value" id="val-zcr">0.0 <span class="param-unit">cross/s</span></span>
+                            <span class="tooltip-text">The frequency of sign shifts in the soundwave. Related to noisiness and unvoiced speech.</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Signal Energy</span>
+                            <span class="param-value" id="val-energy">0.00</span>
+                            <span class="tooltip-text">Total integrated signal energy (square sum of all PCM samples).</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">SNR (Est.)</span>
+                            <span class="param-value" id="val-snr">0.0 <span class="param-unit">dB</span></span>
+                            <span class="tooltip-text">Estimated Segmental Signal-to-Noise Ratio comparing voice active frames to quiet noise floors.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Deck (Right) -->
+            <section class="charts-panel">
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Time-Domain Waveform</div>
+                        <div style="font-size:0.8rem; color:var(--text-dim);">PCM Amplitude vs Time (s)</div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-waveform"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Frequency Spectrum (FFT)</div>
+                        <div class="chart-controls">
+                            <button class="chart-toggle-btn active" id="toggle-fft-scale">Scale: LINEAR</button>
+                            <button class="chart-toggle-btn" id="toggle-fft-range">Range: 8kHz</button>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-fft"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Bandwidth Cutoff Analyzer</div>
+                        <div style="font-size:0.8rem; color:var(--text-dim);">-10dB Drop Shading (Hz)</div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-bandwidth"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { globalState, formatTime } from './js/app.js';
+        import { initUploadPanel, processFile } from './js/upload.js';
+        import { extractTimeDomainStats, extractSpectralStats } from './js/dsp.js';
+        import { computeWelchSpectrum } from './js/fft.js';
+        import { resizeCanvases, setupChartInteractions } from './js/charts.js';
+        import { drawWaveform, drawFFT, drawBandwidth } from './js/visualization.js';
+        import { showNotification } from './js/ui.js';
+        import { calculateEntropy, calculateShannonCapacity, analyzePCMEncoding } from './js/info-theory.js';
+        import { runHuffmanCoding } from './js/coding.js';
+        
+        const el = {
+            playBtn: document.getElementById('btn-play'),
+            playIcon: document.getElementById('play-icon'),
+            pauseIcon: document.getElementById('pause-icon'),
+            timeline: document.getElementById('timeline'),
+            timeCurrent: document.getElementById('time-current'),
+            timeTotal: document.getElementById('time-total'),
+            fileName: document.getElementById('file-name-label')
+        };
+        
+        const canvases = {
+            wave: document.getElementById('canvas-waveform'),
+            fft: document.getElementById('canvas-fft'),
+            bw: document.getElementById('canvas-bandwidth')
+        };
+        
+        const state = {
+            scaleType: 'linear',
+            maxFreqHz: 8000
+        };
+        
+        window.addEventListener('resize', () => {
+            resizeCanvases(canvases);
+            if (globalState.signal) updateCharts();
+        });
+        
+        // Setup initial handles
+        resizeCanvases(canvases);
+        setupChartInteractions(state, canvases, updateCharts);
+        
+        // Init Upload
+        initUploadPanel((decodedState) => {
+            runFullDSPPipeline();
+        });
+        
+        // Playback management
+        el.playBtn.addEventListener('click', togglePlayback);
+        el.timeline.addEventListener('input', seekTimeline);
+        
+        // Auto-load session buffer from cache if navigated from recorder page
+        window.addEventListener('appbootstrapped', () => {
+            const cacheData = sessionStorage.getItem('analyze_buffer_cache');
+            const cacheName = sessionStorage.getItem('analyze_buffer_name');
+            if (cacheData) {
+                // Remove caches to not reload on next fresh clicks
+                sessionStorage.removeItem('analyze_buffer_cache');
+                sessionStorage.removeItem('analyze_buffer_name');
+                
+                // Fetch base64 blob and process
+                fetch(cacheData)
+                    .then(res => res.blob())
+                    .then(blob => {
+                        const file = new File([blob], cacheName || "recording.wav", {type: "audio/wav"});
+                        processFile(file, () => runFullDSPPipeline());
+                    });
+            } else {
+                // Load default synthetic sample_voice wav file
+                fetch('./assets/audio/speech_sample.wav')
+                    .then(res => {
+                        if (res.ok) {
+                            return res.blob();
+                        }
+                        throw new Error("Demo WAV file not found");
+                    })
+                    .then(blob => {
+                        const file = new File([blob], "speech_sample.wav", {type: "audio/wav"});
+                        processFile(file, () => runFullDSPPipeline());
+                    })
+                    .catch(err => {
+                        console.warn("Speech sample auto load failed. Wait for uploads.", err);
+                        el.fileName.textContent = "Please upload an audio file to begin.";
+                    });
+            }
+        });
+        
+        function runFullDSPPipeline() {
+            el.fileName.textContent = globalState.fileName;
+            
+            const signal = globalState.signal;
+            const fs = globalState.sampleRate;
+            
+            // Time Stats
+            const timeStats = extractTimeDomainStats(signal, fs);
+            globalState.timeStats = timeStats;
+            
+            // Spectral Welch spectrum
+            const spectrum = computeWelchSpectrum(signal, 1024, 'hann', 0.5);
+            globalState.welchSpectrum = spectrum;
+            
+            const spectralStats = extractSpectralStats(spectrum, fs);
+            globalState.spectralStats = spectralStats;
+            
+            // Compute Information Theory stats in parallel
+            const itStats = calculateEntropy(signal);
+            const capacity = calculateShannonCapacity(spectralStats.bandwidth, timeStats.snr);
+            const pcmStats = analyzePCMEncoding(fs, globalState.bitDepth, globalState.channels, globalState.duration);
+            const codingStats = runHuffmanCoding(signal);
+            
+            // Estimate Bandwidth Utilization vs Nyquist Limit
+            const nyquistLimit = fs / 2;
+            const bwUtil = (spectralStats.bandwidth / nyquistLimit) * 100;
+            
+            globalState.itStats = {
+                ...itStats,
+                shannonCapacity: capacity,
+                pcm: pcmStats,
+                coding: codingStats,
+                bandwidthUtilization: bwUtil
+            };
+            
+            // Store globally for dashboard view persistence
+            localStorage.setItem('cached_it_stats', JSON.stringify(globalState.itStats));
+            localStorage.setItem('cached_dsp_stats', JSON.stringify({
+                time: timeStats,
+                spectral: spectralStats,
+                fileName: globalState.fileName,
+                sampleRate: fs,
+                duration: globalState.duration,
+                channels: globalState.channels,
+                bitDepth: globalState.bitDepth
+            }));
+            
+            updateUI();
+            updateCharts();
+            
+            el.timeline.max = globalState.duration;
+            el.timeline.value = 0;
+            el.timeCurrent.textContent = formatTime(0);
+            el.timeTotal.textContent = formatTime(globalState.duration);
+        }
+        
+        function updateUI() {
+            const ts = globalState.timeStats;
+            const ss = globalState.spectralStats;
+            
+            // Fill parameter text tags
+            document.getElementById('val-signal-type').textContent = globalState.channels > 1 ? 'Speech (Stereo)' : 'Speech (Mono)';
+            document.getElementById('val-sampling-freq').innerHTML = `${globalState.sampleRate.toLocaleString()} <span class="param-unit">Hz</span>`;
+            document.getElementById('val-duration').innerHTML = `${globalState.duration.toFixed(3)} <span class="param-unit">s</span>`;
+            document.getElementById('val-bit-depth').textContent = globalState.bitDepth;
+            document.getElementById('val-channels').textContent = globalState.channels === 1 ? '1 (Mono)' : `${globalState.channels} (Stereo)`;
+            
+            document.getElementById('val-peak-freq').innerHTML = `${ss.peakFreq.toFixed(0)} <span class="param-unit">Hz</span>`;
+            document.getElementById('val-bandwidth').innerHTML = `${ss.bandwidth.toFixed(0)} <span class="param-unit">Hz</span>`;
+            document.getElementById('val-centroid').innerHTML = `${ss.centroid.toFixed(0)} <span class="param-unit">Hz</span>`;
+            
+            document.getElementById('val-rms').textContent = ts.rms.toFixed(4);
+            document.getElementById('val-max-amp').textContent = ts.maxVal.toFixed(4);
+            document.getElementById('val-min-amp').textContent = ts.minVal.toFixed(4);
+            document.getElementById('val-zcr').innerHTML = `${ts.zcr.toFixed(0)} <span class="param-unit">cross/s</span>`;
+            document.getElementById('val-energy').textContent = ts.energy.toFixed(1);
+            document.getElementById('val-snr').innerHTML = `${ts.snr.toFixed(1)} <span class="param-unit">dB</span>`;
+        }
+        
+        function updateCharts() {
+            const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const progress = globalState.isPlaying ? (globalState.audioCtx.currentTime - globalState.startTime) / globalState.duration : globalState.pausedAt / globalState.duration;
+            
+            const ctxWave = canvases.wave.getContext('2d');
+            const ctxFft = canvases.fft.getContext('2d');
+            const ctxBw = canvases.bw.getContext('2d');
+            
+            drawWaveform(ctxWave, canvases.wave, globalState.signal, progress, theme);
+            drawFFT(ctxFft, canvases.fft, globalState.welchSpectrum, globalState.sampleRate, state.maxFreqHz, state.scaleType, theme);
+            drawBandwidth(ctxBw, canvases.bw, globalState.welchSpectrum, globalState.sampleRate, globalState.spectralStats.lowerCutoff, globalState.spectralStats.upperCutoff, globalState.spectralStats.centroid, state.maxFreqHz, theme);
+        }
+        
+        // Audio playback deck
+        let playbackInterval = null;
+        async function togglePlayback() {
+            if (!globalState.audioBuffer) return;
+            
+            if (globalState.isPlaying) {
+                pausePlayback();
+            } else {
+                await startPlayback();
+            }
+        }
+        
+        async function startPlayback() {
+            if (globalState.audioCtx.state === 'suspended') {
+                await globalState.audioCtx.resume();
+            }
+            
+            globalState.audioSourceNode = globalState.audioCtx.createBufferSource();
+            globalState.audioSourceNode.buffer = globalState.audioBuffer;
+            globalState.audioSourceNode.connect(globalState.audioCtx.destination);
+            
+            const offset = globalState.pausedAt;
+            globalState.audioSourceNode.start(0, offset);
+            globalState.startTime = globalState.audioCtx.currentTime - offset;
+            globalState.isPlaying = true;
+            
+            el.playIcon.style.display = 'none';
+            el.pauseIcon.style.display = 'inline';
+            
+            playbackInterval = requestAnimationFrame(trackProgress);
+            
+            globalState.audioSourceNode.onended = () => {
+                if (globalState.isPlaying) {
+                    globalState.isPlaying = false;
+                    globalState.pausedAt = 0;
+                    el.timeline.value = 0;
+                    el.timeCurrent.textContent = formatTime(0);
+                    el.playIcon.style.display = 'inline';
+                    el.pauseIcon.style.display = 'none';
+                    cancelAnimationFrame(playbackInterval);
+                    updateCharts();
+                }
+            };
+        }
+        
+        function pausePlayback() {
+            if (!globalState.isPlaying) return;
+            globalState.audioSourceNode.stop();
+            globalState.pausedAt = globalState.audioCtx.currentTime - globalState.startTime;
+            globalState.isPlaying = false;
+            el.playIcon.style.display = 'inline';
+            el.pauseIcon.style.display = 'none';
+            cancelAnimationFrame(playbackInterval);
+        }
+        
+        function seekTimeline(e) {
+            const val = parseFloat(e.target.value);
+            el.timeCurrent.textContent = formatTime(val);
+            
+            if (globalState.isPlaying) {
+                globalState.audioSourceNode.stop();
+                globalState.pausedAt = val;
+                startPlayback();
+            } else {
+                globalState.pausedAt = val;
+                updateCharts();
+            }
+        }
+        
+        function trackProgress() {
+            if (!globalState.isPlaying) return;
+            const elapsed = globalState.audioCtx.currentTime - globalState.startTime;
+            el.timeline.value = elapsed;
+            el.timeCurrent.textContent = formatTime(elapsed);
+            updateCharts();
+            playbackInterval = requestAnimationFrame(trackProgress);
+        }
+    </script>
+</body>
+</html>

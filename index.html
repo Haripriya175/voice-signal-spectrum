@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Spectrum & Bandwidth Analyzer | IT & DSP Project</title>
+    <meta name="description" content="AI-Enhanced Voice Spectrum & Bandwidth Analyzer using Fast Fourier Transform. Processes entropy, channel capacity, Nyquist sampling, and voice metrics.">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/charts.css">
+    <link rel="stylesheet" href="./css/info-theory.css">
+    <link rel="stylesheet" href="./css/viva.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Header -->
+        <header class="hero animate-fade-in-down">
+            <div class="hero-logo-box">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                </svg>
+            </div>
+            <h1>Voice Spectrum & Bandwidth Analyzer</h1>
+            <p>An AI-Enhanced Voice Communication Analysis System. Processes speech signals in the time and frequency domains, calculating Shannon entropy, PCM encoding metrics, Welch spectral density, and channel capacity.</p>
+        </header>
+
+        <!-- Main Actions Desk -->
+        <section class="glass-card capture-desk animate-fade-in-up">
+            <h2>Start Analyzing Audio Signals</h2>
+            <div class="buttons-group">
+                <a href="recorder.html" class="btn btn-primary">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                    </svg>
+                    Go to Recorder
+                </a>
+                <a href="dsp-analysis.html" class="btn btn-secondary">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+                    </svg>
+                    Upload Audio File
+                </a>
+            </div>
+            <div class="drag-zone" id="drag-zone">
+                <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/>
+                </svg>
+                <p>Drag & drop audio files here to quickly start DSP & IT calculations</p>
+                <input type="file" id="file-input" accept="audio/*" style="display:none;">
+            </div>
+        </section>
+
+        <!-- Feature highlights -->
+        <section class="info-cards-grid" style="margin-top: 60px;">
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                    </svg>
+                </div>
+                <h3>Real-Time Live Analyzer</h3>
+                <p>Capture voice signals directly from your microphone. Displays real-time time-domain waveforms, Fast Fourier Transform (FFT) bins, and estimated bandwidth cutoffs.</p>
+                <a href="analyzer.html" class="viva-app-link">Launch Live Analyzer &rarr;</a>
+            </div>
+            
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                <h3>Information Theory Metrics</h3>
+                <p>Calculates source entropy H(X), max theoretic Shannon capacity C, Nyquist rate boundaries, PCM quantization levels, and coding efficiency metrics.</p>
+                <a href="info-dashboard.html" class="viva-app-link">View IT Dashboard &rarr;</a>
+            </div>
+            
+            <div class="glass-card info-theory-card">
+                <div class="card-header-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                    </svg>
+                </div>
+                <h3>Interactive Viva Prep</h3>
+                <p>Prepare for project examinations and vivas. Reviews frequently asked questions covering sampling, PCM, Huffman coding, channel coding, and Fourier transform details.</p>
+                <a href="viva.html" class="viva-app-link">Start Viva Mode &rarr;</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/app.js"></script>
+    <script type="module">
+        import { initUploadPanel, processFile } from './js/upload.js';
+        
+        initUploadPanel((state) => {
+            // After file processed, cache arrayData locally and redirect to DSP page
+            sessionStorage.setItem('analyze_buffer_cache', state.audioBuffer ? 'loaded' : '');
+            window.location.href = 'dsp-analysis.html';
+        });
+    </script>
+</body>
+</html>

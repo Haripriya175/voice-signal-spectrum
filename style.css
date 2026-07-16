@@ -1,0 +1,842 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   DESIGN TOKENS — Blue & Cyan Theme
+   ============================================================ */
+:root {
+    --bg-dark: #050a12;
+    --bg-card: rgba(10, 18, 35, 0.55);
+    --border-color: rgba(0, 136, 255, 0.12);
+    --border-glow: rgba(0, 212, 255, 0.4);
+
+    --primary: #0088ff;
+    --primary-rgb: 0, 136, 255;
+    --accent: #00d4ff;
+    --accent-rgb: 0, 212, 255;
+    --glow-color: rgba(0, 136, 255, 0.45);
+
+    --white: #ffffff;
+    --text-main: #ffffff;
+    --text-muted: #a0b4c8;
+    --text-dim: #5a7088;
+    --error: #ff4466;
+    --error-glow: rgba(255, 68, 102, 0.45);
+    --success: #34c759;
+    --success-glow: rgba(52, 199, 89, 0.4);
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    padding-bottom: 70px;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 136, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(0, 212, 255, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 50% 40%, rgba(0, 80, 180, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Subtle grid overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 44px 24px;
+    z-index: 1;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeInDown 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    background: radial-gradient(circle, rgba(0, 136, 255, 0.22) 0%, rgba(0, 212, 255, 0.06) 70%);
+    border: 1px solid var(--border-glow);
+    border-radius: 22px;
+    margin-bottom: 22px;
+    color: var(--primary);
+    box-shadow: 0 0 30px rgba(0, 136, 255, 0.2);
+    animation: pulseGlow 3s infinite ease-in-out;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-logo:hover {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 2.9rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 25%, var(--primary) 65%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    line-height: 1.15;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.65;
+    font-weight: 300;
+}
+
+/* ============================================================
+   GLASSMORPHISM CARD
+   ============================================================ */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: 0 16px 48px -16px rgba(0, 136, 255, 0.18), 0 0 1px 1px rgba(0, 136, 255, 0.08) inset;
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   CAPTURE DESK (Upload / Record)
+   ============================================================ */
+.capture-desk {
+    max-width: 660px;
+    margin: 0 auto 44px auto;
+    text-align: center;
+    animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.capture-desk h2 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+    font-weight: 500;
+    color: var(--white);
+}
+
+.buttons-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 15px 30px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    outline: none;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine sweep on hover */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+    transition: left 0.6s ease;
+}
+
+.btn:hover::after {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 22px rgba(0, 136, 255, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(0, 136, 255, 0.5), 0 0 14px rgba(0, 136, 255, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-glow);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Recording animation */
+.btn-recording {
+    background: linear-gradient(135deg, var(--primary) 0%, #0055cc 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 24px var(--error-glow) !important;
+    animation: recordPulse 1.2s infinite alternate ease-in-out;
+}
+
+#file-input {
+    display: none;
+}
+
+/* ============================================================
+   DRAG & DROP ZONE
+   ============================================================ */
+.drag-zone {
+    border: 2px dashed rgba(0, 136, 255, 0.22);
+    background: rgba(0, 136, 255, 0.02);
+    border-radius: 18px;
+    padding: 28px;
+    margin-top: 24px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.drag-zone:hover,
+.drag-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(0, 136, 255, 0.06);
+    box-shadow: 0 0 24px rgba(0, 136, 255, 0.08) inset;
+    transform: scale(1.01);
+}
+
+.drag-zone svg {
+    color: var(--primary);
+    margin-bottom: 8px;
+    opacity: 0.85;
+    transition: transform 0.3s ease;
+}
+
+.drag-zone:hover svg {
+    transform: translateY(-4px);
+}
+
+.drag-zone p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   RECORDING OVERLAY (Live Waveform HUD)
+   ============================================================ */
+.recorder-overlay {
+    background: rgba(8, 15, 30, 0.85);
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 500px;
+    display: none;
+    animation: zoomIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.recorder-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    margin-right: 8px;
+    animation: blink 1s infinite;
+}
+
+.rec-timer {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+}
+
+.recorder-wave {
+    width: 100%;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ============================================================
+   ANALYSIS DASHBOARD (Grid Layout)
+   ============================================================ */
+.analysis-dashboard {
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 28px;
+}
+
+.analysis-dashboard.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+@media (min-width: 1024px) {
+    .analysis-dashboard {
+        grid-template-columns: 380px 1fr;
+    }
+}
+
+/* ============================================================
+   AUDIO PLAYER BAR
+   ============================================================ */
+.audio-player-card {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 32px;
+    flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(8, 15, 30, 0.75) 0%, rgba(10, 25, 50, 0.5) 100%);
+}
+
+.playback-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.play-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(0, 136, 255, 0.45);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(0, 136, 255, 0.65);
+}
+
+.play-btn:active {
+    transform: scale(0.93);
+}
+
+.player-timeline {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+}
+
+.time-label {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    min-width: 50px;
+}
+
+/* Timeline slider with red accent */
+.timeline-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+    cursor: pointer;
+}
+
+.timeline-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    cursor: pointer;
+}
+
+.timeline-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    margin-top: -6px;
+    box-shadow: 0 0 12px var(--primary);
+    border: 2px solid var(--bg-dark);
+    transition: transform 0.15s ease;
+}
+
+.timeline-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+/* ============================================================
+   PARAMETERS SIDEBAR
+   ============================================================ */
+.params-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sidebar-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0, 136, 255, 0.15);
+    padding-bottom: 10px;
+}
+
+.params-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.param-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: help;
+    position: relative;
+}
+
+.param-item:hover {
+    background: rgba(0, 136, 255, 0.05);
+    border-color: rgba(0, 136, 255, 0.25);
+    transform: translateX(6px);
+    box-shadow: -4px 0 0 0 var(--primary);
+    /* left accent bar */
+}
+
+.param-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.param-value {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.param-unit {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--primary);
+}
+
+/* ============================================================
+   TOOLTIPS (CSS-only on param cards)
+   ============================================================ */
+.tooltip-text {
+    visibility: hidden;
+    width: 230px;
+    background-color: #060d18;
+    color: #ddd;
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px 14px;
+    position: absolute;
+    z-index: 10;
+    bottom: 115%;
+    left: 50%;
+    margin-left: -115px;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: translateY(6px);
+    border: 1px solid var(--border-glow);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--border-glow) transparent transparent transparent;
+}
+
+.param-item:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+   CHARTS PANEL
+   ============================================================ */
+.charts-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.chart-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chart-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+}
+
+.chart-title svg {
+    color: var(--primary);
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-toggle-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    transition: all 0.3s ease;
+}
+
+.chart-toggle-btn.active,
+.chart-toggle-btn:hover {
+    color: var(--primary);
+    background: rgba(0, 136, 255, 0.08);
+    border-color: rgba(0, 136, 255, 0.35);
+}
+
+/* Canvas wrapper */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    height: 280px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.canvas-wrapper:hover {
+    box-shadow: inset 0 0 30px rgba(0, 136, 255, 0.04);
+}
+
+.canvas-wrapper canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Canvas Cursor Tooltips (fixed to viewport) */
+.canvas-tooltip {
+    position: fixed;
+    background: rgba(6, 13, 24, 0.95);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    color: #ffffff;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 100;
+    font-family: var(--font-heading);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    background: rgba(5, 10, 18, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 22px rgba(0, 136, 255, 0.18);
+        border-color: rgba(0, 136, 255, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(0, 136, 255, 0.42);
+        border-color: rgba(0, 212, 255, 0.7);
+    }
+}
+
+@keyframes recordPulse {
+    from {
+        opacity: 1;
+        box-shadow: 0 4px 22px rgba(0, 136, 255, 0.35);
+    }
+
+    to {
+        opacity: 0.82;
+        box-shadow: 0 4px 34px rgba(0, 136, 255, 0.65), 0 0 14px rgba(0, 136, 255, 0.25);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 136, 255, 0.25);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 136, 255, 0.45);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .glass-card {
+        padding: 20px;
+    }
+
+    .buttons-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .audio-player-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .playback-controls {
+        justify-content: center;
+    }
+
+    .canvas-wrapper {
+        height: 220px;
+    }
+
+    .param-item:hover {
+        transform: translateX(3px);
+    }
+}
